@@ -6,7 +6,7 @@ import type {
   FoodItem,
   NewFoodInput,
   PlateSelection,
-} from '../types/food.ts';
+} from '../types/food.js';
 
 export const HERO_BANNER_IMAGE =
   '/src/assets/images/healthy_food_banner_1797570258594.jpg';
@@ -54,6 +54,13 @@ export const DEFAULT_CATEGORIES: FoodCategory[] = [
     description: 'Whole eggs, whites, and clean protein prep',
     order: 6,
   },
+  {
+    id: 'gut-care',
+    name: 'Gut & Tea',
+    dietType: 'veg',
+    description: 'Gas, acidity & bloating tea, reflux picks, and yogurt',
+    order: 7,
+  },
 ];
 
 export const SEED_FRUIT_ITEMS: FoodItem[] = [
@@ -63,7 +70,8 @@ export const SEED_FRUIT_ITEMS: FoodItem[] = [
     categoryId: 'fruits',
     dietType: 'veg',
     serving: '1 medium banana',
-    benefit: 'Potassium and steady morning energy',
+    tag: 'Gas & Reflux',
+    benefit: 'Best gas & reflux fruit · potassium and steady energy',
     imageUrl: '/src/assets/images/fruit_banana_1797570256526.jpg',
     createdAt: '2026-01-01T00:00:00.000Z',
   },
@@ -73,7 +81,8 @@ export const SEED_FRUIT_ITEMS: FoodItem[] = [
     categoryId: 'fruits',
     dietType: 'veg',
     serving: '1 cup fresh cubes',
-    benefit: 'Digestive papain enzymes and vitamin C',
+    tag: 'Gas & Reflux',
+    benefit: 'Best gas & reflux fruit · digestive papain enzymes',
     imageUrl: '/src/assets/images/fruit_papaya_1797570256843.jpg',
     createdAt: '2026-01-01T00:00:01.000Z',
   },
@@ -107,6 +116,73 @@ export const SEED_FRUIT_ITEMS: FoodItem[] = [
     imageUrl: '/src/assets/images/fruit_guava_1797570257652.jpg',
     createdAt: '2026-01-01T00:00:04.000Z',
   },
+  {
+    id: 'fruit-jamun',
+    name: 'Jamun Fruit',
+    categoryId: 'fruits',
+    dietType: 'veg',
+    serving: '1 cup fresh berries',
+    tag: 'Gas & Reflux',
+    benefit: 'Best gas or reflux fruit · soothes acidity and aids digestion',
+    createdAt: '2026-01-01T00:00:05.000Z',
+  },
+];
+
+export const SEED_GUT_CARE_ITEMS: FoodItem[] = [
+  {
+    id: 'gut-gas-tea',
+    name: 'Tea for Gas, Acidity & Bloating',
+    categoryId: 'gut-care',
+    dietType: 'veg',
+    serving: '1 warm cup',
+    tag: 'Gas, Acidity & Bloating',
+    benefit: 'Herbal infusion for fast relief from gas, acidity, and bloating',
+    ingredients: [
+      'Coriander seeds – 1 tsp',
+      'Sompu seeds (Fennel) – 1 tsp',
+      'Jeera (Cumin seeds) – 1 tsp',
+      'Ajwain seeds',
+      'Black salt',
+      'Small piece of ginger or ginger powder',
+    ],
+    preparation: 'Add into boiling water for 5 min and drink.',
+    createdAt: '2026-01-01T00:00:06.000Z',
+  },
+  {
+    id: 'gut-yogurt',
+    name: 'Yogurt',
+    categoryId: 'gut-care',
+    dietType: 'veg',
+    serving: '1 small bowl',
+    tag: 'Gut Friendly',
+    benefit: 'Gut friendly and improves digestion with natural probiotics',
+    createdAt: '2026-01-01T00:00:07.000Z',
+  },
+  {
+    id: 'gut-ginger',
+    name: 'Ginger',
+    categoryId: 'gut-care',
+    dietType: 'veg',
+    serving: 'Small fresh piece',
+    tag: 'Gas & Reflux',
+    benefit: 'Best for gas & reflux · calms stomach bloating naturally',
+    createdAt: '2026-01-01T00:00:08.000Z',
+  },
+  {
+    id: 'gut-turmeric',
+    name: 'Turmeric',
+    categoryId: 'gut-care',
+    dietType: 'veg',
+    serving: '1/2 tsp or fresh root',
+    tag: 'Gas & Reflux',
+    benefit: 'Best for gas & reflux · soothing digestive support',
+    createdAt: '2026-01-01T00:00:09.000Z',
+  },
+];
+
+export const INITIAL_SEED_FOODS: FoodItem[] = [
+  ...SEED_FRUIT_ITEMS,
+  ...SEED_GUT_CARE_ITEMS,
 ];
 
 export const VALID_CATEGORY_IDS: CategoryId[] = DEFAULT_CATEGORIES.map((c) => c.id);
@@ -140,7 +216,21 @@ export function filterFoods(
       const matchesName = item.name.toLowerCase().includes(query);
       const matchesBenefit = item.benefit.toLowerCase().includes(query);
       const matchesServing = item.serving.toLowerCase().includes(query);
-      if (!matchesName && !matchesBenefit && !matchesServing) return false;
+      const matchesTag = (item.tag ?? '').toLowerCase().includes(query);
+      const matchesIngredients = (item.ingredients ?? []).some((ing) =>
+        ing.toLowerCase().includes(query),
+      );
+      const matchesPrep = (item.preparation ?? '').toLowerCase().includes(query);
+      if (
+        !matchesName &&
+        !matchesBenefit &&
+        !matchesServing &&
+        !matchesTag &&
+        !matchesIngredients &&
+        !matchesPrep
+      ) {
+        return false;
+      }
     }
     return true;
   });
@@ -154,6 +244,7 @@ export function countFoodsByCategory(items: FoodItem[]): Record<CategoryId, numb
     millets: 0,
     meat: 0,
     egg: 0,
+    'gut-care': 0,
   };
   for (const item of items) {
     if (item.categoryId in counts) {

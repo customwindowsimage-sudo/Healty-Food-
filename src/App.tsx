@@ -4,6 +4,7 @@ import {
   CalendarCheck2,
   Carrot,
   ChevronRight,
+  Coffee,
   Drumstick,
   Egg,
   LayoutGrid,
@@ -63,6 +64,8 @@ function CategoryTileIcon({ categoryId }: { categoryId: CategoryId }) {
       return <Drumstick className="w-5 h-5 text-[#9A3412]" aria-hidden="true" />;
     case 'egg':
       return <Egg className="w-5 h-5 text-[#9A3412]" aria-hidden="true" />;
+    case 'gut-care':
+      return <Coffee className="w-5 h-5 text-[#116A24]" aria-hidden="true" />;
   }
 }
 
@@ -444,48 +447,89 @@ export default function App() {
                       aria-label="Food categories"
                       className="grid grid-cols-3 gap-2"
                     >
-                      {visibleCategories.map((cat) => {
+                      {visibleCategories
+                        .filter((cat) => cat.id !== 'gut-care')
+                        .map((cat) => {
+                          const active = selectedCategory === cat.id;
+                          const count = countsByCategory[cat.id] ?? 0;
+                          return (
+                            <button
+                              key={cat.id}
+                              type="button"
+                              role="tab"
+                              aria-selected={active}
+                              onClick={() =>
+                                setSelectedCategory((prev) => (prev === cat.id ? 'all' : cat.id))
+                              }
+                              className={`rounded-2xl p-2.5 border text-left transition-colors flex flex-col justify-between gap-1.5 min-h-[82px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#116A24] ${
+                                active
+                                  ? 'bg-[#EDF7F0] border-[#116A24]'
+                                  : 'bg-white border-[#E6ECE8] hover:border-[#C5D3CA]'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-1">
+                                <div className="w-8 h-8 rounded-xl bg-[#F4F6F5] flex items-center justify-center shrink-0">
+                                  <CategoryTileIcon categoryId={cat.id} />
+                                </div>
+                                <span className="text-[11px] font-semibold tabular-nums text-[#5B6B63]">
+                                  {count}
+                                </span>
+                              </div>
+                              <div className="min-w-0">
+                                <p className="text-xs font-semibold text-[#111C17] truncate">
+                                  {cat.name}
+                                </p>
+                                <p
+                                  className={`text-[10px] font-medium ${
+                                    cat.dietType === 'veg' ? 'text-[#116A24]' : 'text-[#9A3412]'
+                                  }`}
+                                >
+                                  {cat.dietType === 'veg' ? 'Veg' : 'Non-Veg'}
+                                </p>
+                              </div>
+                            </button>
+                          );
+                        })}
+                    </div>
+
+                    {visibleCategories
+                      .filter((cat) => cat.id === 'gut-care')
+                      .map((cat) => {
                         const active = selectedCategory === cat.id;
                         const count = countsByCategory[cat.id] ?? 0;
                         return (
                           <button
                             key={cat.id}
                             type="button"
-                            role="tab"
-                            aria-selected={active}
                             onClick={() =>
                               setSelectedCategory((prev) => (prev === cat.id ? 'all' : cat.id))
                             }
-                            className={`rounded-2xl p-2.5 border text-left transition-colors flex flex-col justify-between gap-1.5 min-h-[82px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#116A24] ${
+                            aria-pressed={active}
+                            className={`w-full rounded-2xl p-3 border text-left transition-colors flex items-center justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#116A24] ${
                               active
                                 ? 'bg-[#EDF7F0] border-[#116A24]'
                                 : 'bg-white border-[#E6ECE8] hover:border-[#C5D3CA]'
                             }`}
                           >
-                            <div className="flex items-center justify-between gap-1">
-                              <div className="w-8 h-8 rounded-xl bg-[#F4F6F5] flex items-center justify-center shrink-0">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <div className="w-9 h-9 rounded-xl bg-[#EDF7F0] flex items-center justify-center shrink-0">
                                 <CategoryTileIcon categoryId={cat.id} />
                               </div>
-                              <span className="text-[11px] font-semibold tabular-nums text-[#5B6B63]">
-                                {count}
-                              </span>
+                              <div className="min-w-0">
+                                <p className="text-xs font-bold text-[#111C17]">
+                                  {cat.name} · Gas, Reflux &amp; Digestion
+                                </p>
+                                <p className="text-[11px] text-[#5B6B63] truncate">
+                                  {cat.description}
+                                </p>
+                              </div>
                             </div>
-                            <div className="min-w-0">
-                              <p className="text-xs font-semibold text-[#111C17] truncate">
-                                {cat.name}
-                              </p>
-                              <p
-                                className={`text-[10px] font-medium ${
-                                  cat.dietType === 'veg' ? 'text-[#116A24]' : 'text-[#9A3412]'
-                                }`}
-                              >
-                                {cat.dietType === 'veg' ? 'Veg' : 'Non-Veg'}
-                              </p>
-                            </div>
+                            <span className="text-xs font-bold tabular-nums text-[#116A24] shrink-0">
+                              {count} items
+                            </span>
                           </button>
                         );
                       })}
-                    </div>
                   </section>
 
                   <div className="space-y-5 pt-1">

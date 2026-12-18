@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { FoodItem, NewFoodInput, PlateSelection } from '../src/types/food.js';
-import { SEED_FRUIT_ITEMS } from '../src/utils/foodLogic.js';
+import { INITIAL_SEED_FOODS } from '../src/utils/foodLogic.js';
 
 interface AdminCredentialRecord {
   username: string;
@@ -33,12 +33,35 @@ function ensureDataDir(): void {
 
 function createInitialDb(): DatabaseSchema {
   return {
-    version: 1,
+    version: 2,
     sessionSecret: crypto.randomBytes(32).toString('hex'),
     adminCredential: null,
-    foods: [...SEED_FRUIT_ITEMS],
+    foods: [...INITIAL_SEED_FOODS],
     plate: [],
   };
+}
+
+function mergeSeedFoodsV2(existingFoods: FoodItem[]): { foods: FoodItem[]; changed: boolean } {
+  const seedById = new Map(INITIAL_SEED_FOODS.map((item) => [item.id, item]));
+  let changed = false;
+
+  const updated = existingFoods.map((item) => {
+    const freshSeed = seedById.get(item.id);
+    if (freshSeed && (freshSeed.tag !== item.tag || freshSeed.benefit !== item.benefit)) {
+      changed = true;
+      return { ...item, tag: freshSeed.tag, benefit: freshSeed.benefit };
+    }
+    return item;
+  });
+
+  const existingIds = new Set(updated.map((f) => f.id));
+  for (const seed of INITIAL_SEED_FOODS) {
+    if (!existingIds.has(seed.id)) {
+      updated.push(seed);
+      changed = true;
+    }
+  }
+  return { foods: updated, changed };
 }
 
 function readDb(): DatabaseSchema {
@@ -51,17 +74,21 @@ function readDb(): DatabaseSchema {
   try {
     const raw = fs.readFileSync(DB_PATH, 'utf8');
     const parsed = JSON.parse(raw) as Partial<DatabaseSchema>;
+    const baseFoods = Array.isArray(parsed.foods) ? parsed.foods : [...INITIAL_SEED_FOODS];
+    const shouldUpgrade = (parsed.version ?? 1) < 2;
+    const merged = shouldUpgrade ? mergeSeedFoodsV2(baseFoods) : { foods: baseFoods, changed: false };
+
     const normalized: DatabaseSchema = {
-      version: 1,
+      version: 2,
       sessionSecret:
         typeof parsed.sessionSecret === 'string' && parsed.sessionSecret.length >= 32
           ? parsed.sessionSecret
           : crypto.randomBytes(32).toString('hex'),
       adminCredential: parsed.adminCredential ?? null,
-      foods: Array.isArray(parsed.foods) ? parsed.foods : [...SEED_FRUIT_ITEMS],
+      foods: merged.foods,
       plate: Array.isArray(parsed.plate) ? parsed.plate : [],
     };
-    if (!parsed.sessionSecret) {
+    if (!parsed.sessionSecret || shouldUpgrade || merged.changed) {
       writeDb(normalized);
     }
     return normalized;

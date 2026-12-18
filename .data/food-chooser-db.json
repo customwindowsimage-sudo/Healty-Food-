@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sessionSecret": "b6f69e44f1237fa0baea4426590fc71ac55e1a33b53793bb9de89fe4199ea572",
   "adminCredential": {
     "username": "admin",
@@ -14,9 +14,10 @@
       "categoryId": "fruits",
       "dietType": "veg",
       "serving": "1 medium banana",
-      "benefit": "Potassium and steady morning energy",
+      "benefit": "Best gas & reflux fruit · potassium and steady energy",
       "imageUrl": "/src/assets/images/fruit_banana_1797570256526.jpg",
-      "createdAt": "2026-01-01T00:00:00.000Z"
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "tag": "Gas & Reflux"
     },
     {
       "id": "fruit-papaya",
@@ -24,9 +25,10 @@
       "categoryId": "fruits",
       "dietType": "veg",
       "serving": "1 cup fresh cubes",
-      "benefit": "Digestive papain enzymes and vitamin C",
+      "benefit": "Best gas & reflux fruit · digestive papain enzymes",
       "imageUrl": "/src/assets/images/fruit_papaya_1797570256843.jpg",
-      "createdAt": "2026-01-01T00:00:01.000Z"
+      "createdAt": "2026-01-01T00:00:01.000Z",
+      "tag": "Gas & Reflux"
     },
     {
       "id": "fruit-watermelon",
@@ -57,6 +59,65 @@
       "benefit": "High dietary fiber and vitamin C",
       "imageUrl": "/src/assets/images/fruit_guava_1797570257652.jpg",
       "createdAt": "2026-01-01T00:00:04.000Z"
+    },
+    {
+      "id": "fruit-jamun",
+      "name": "Jamun Fruit",
+      "categoryId": "fruits",
+      "dietType": "veg",
+      "serving": "1 cup fresh berries",
+      "tag": "Gas & Reflux",
+      "benefit": "Best gas or reflux fruit · soothes acidity and aids digestion",
+      "createdAt": "2026-01-01T00:00:05.000Z"
+    },
+    {
+      "id": "gut-gas-tea",
+      "name": "Tea for Gas, Acidity & Bloating",
+      "categoryId": "gut-care",
+      "dietType": "veg",
+      "serving": "1 warm cup",
+      "tag": "Gas, Acidity & Bloating",
+      "benefit": "Herbal infusion for fast relief from gas, acidity, and bloating",
+      "ingredients": [
+        "Coriander seeds – 1 tsp",
+        "Sompu seeds (Fennel) – 1 tsp",
+        "Jeera (Cumin seeds) – 1 tsp",
+        "Ajwain seeds",
+        "Black salt",
+        "Small piece of ginger or ginger powder"
+      ],
+      "preparation": "Add into boiling water for 5 min and drink.",
+      "createdAt": "2026-01-01T00:00:06.000Z"
+    },
+    {
+      "id": "gut-yogurt",
+      "name": "Yogurt",
+      "categoryId": "gut-care",
+      "dietType": "veg",
+      "serving": "1 small bowl",
+      "tag": "Gut Friendly",
+      "benefit": "Gut friendly and improves digestion with natural probiotics",
+      "createdAt": "2026-01-01T00:00:07.000Z"
+    },
+    {
+      "id": "gut-ginger",
+      "name": "Ginger",
+      "categoryId": "gut-care",
+      "dietType": "veg",
+      "serving": "Small fresh piece",
+      "tag": "Gas & Reflux",
+      "benefit": "Best for gas & reflux · calms stomach bloating naturally",
+      "createdAt": "2026-01-01T00:00:08.000Z"
+    },
+    {
+      "id": "gut-turmeric",
+      "name": "Turmeric",
+      "categoryId": "gut-care",
+      "dietType": "veg",
+      "serving": "1/2 tsp or fresh root",
+      "tag": "Gas & Reflux",
+      "benefit": "Best for gas & reflux · soothing digestive support",
+      "createdAt": "2026-01-01T00:00:09.000Z"
     }
   ],
   "plate": []

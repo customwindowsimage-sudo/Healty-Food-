@@ -8,7 +8,8 @@ export type CategoryId =
   | 'nuts'
   | 'millets'
   | 'meat'
-  | 'egg';
+  | 'egg'
+  | 'gut-care';
 
 export interface FoodCategory {
   id: CategoryId;
@@ -25,6 +26,9 @@ export interface FoodItem {
   dietType: DietType;
   serving: string;
   benefit: string;
+  tag?: string;
+  ingredients?: string[];
+  preparation?: string;
   imageUrl?: string;
   createdAt: string;
 }

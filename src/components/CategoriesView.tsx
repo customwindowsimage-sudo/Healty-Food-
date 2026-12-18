@@ -1,4 +1,4 @@
-import { Apple, Carrot, ChevronRight, Drumstick, Egg, Nut, Plus, Wheat } from 'lucide-react';
+import { Apple, Carrot, ChevronRight, Coffee, Drumstick, Egg, Nut, Plus, Wheat } from 'lucide-react';
 import type { CategoryId, DietFilter, FoodCategory, FoodItem } from '../types/food.ts';
 import { countFoodsByCategory, filterCategoriesByDiet } from '../utils/foodLogic.ts';
 
@@ -24,6 +24,8 @@ function CategoryGlyph({ categoryId }: { categoryId: CategoryId }) {
       return <Drumstick className="w-5 h-5 text-[#9A3412]" aria-hidden="true" />;
     case 'egg':
       return <Egg className="w-5 h-5 text-[#9A3412]" aria-hidden="true" />;
+    case 'gut-care':
+      return <Coffee className="w-5 h-5 text-[#156144]" aria-hidden="true" />;
   }
 }
 

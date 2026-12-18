@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DEFAULT_CATEGORIES,
+  INITIAL_SEED_FOODS,
   SEED_FRUIT_ITEMS,
   countFoodsByCategory,
   filterCategoriesByDiet,
@@ -12,9 +13,10 @@ import {
   validateNewFoodInput,
 } from './foodLogic.ts';
 
-test('default seed contains exact 5 requested fruits and empty other categories', () => {
-  const counts = countFoodsByCategory(SEED_FRUIT_ITEMS);
-  assert.equal(counts.fruits, 5);
+test('default seed contains 6 requested fruits, 4 gut care items, and empty other categories', () => {
+  const counts = countFoodsByCategory(INITIAL_SEED_FOODS);
+  assert.equal(counts.fruits, 6);
+  assert.equal(counts['gut-care'], 4);
   assert.equal(counts.vegetables, 0);
   assert.equal(counts.nuts, 0);
   assert.equal(counts.millets, 0);
@@ -22,8 +24,12 @@ test('default seed contains exact 5 requested fruits and empty other categories'
   assert.equal(counts.egg, 0);
   assert.deepEqual(
     SEED_FRUIT_ITEMS.map((item) => item.name),
-    ['Banana', 'Papaya', 'Watermelon', 'Muskmelon', 'Guava'],
+    ['Banana', 'Papaya', 'Watermelon', 'Muskmelon', 'Guava', 'Jamun Fruit'],
   );
+  const tea = INITIAL_SEED_FOODS.find((item) => item.id === 'gut-gas-tea');
+  assert.ok(tea);
+  assert.equal(tea.ingredients?.length, 6);
+  assert.ok(tea.preparation?.includes('5 min'));
 });
 
 test('filterCategoriesByDiet separates veg and non-veg categories accurately', () => {
@@ -31,9 +37,9 @@ test('filterCategoriesByDiet separates veg and non-veg categories accurately', (
   const nonVegCats = filterCategoriesByDiet(DEFAULT_CATEGORIES, 'non-veg').map((c) => c.id);
   const allCats = filterCategoriesByDiet(DEFAULT_CATEGORIES, 'all').map((c) => c.id);
 
-  assert.deepEqual(vegCats, ['vegetables', 'fruits', 'nuts', 'millets']);
+  assert.deepEqual(vegCats, ['vegetables', 'fruits', 'nuts', 'millets', 'gut-care']);
   assert.deepEqual(nonVegCats, ['meat', 'egg']);
-  assert.equal(allCats.length, 6);
+  assert.equal(allCats.length, 7);
 });
 
 test('filterFoods filters by category, dietType, and search term', () => {
