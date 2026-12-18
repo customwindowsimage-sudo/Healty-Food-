@@ -1,0 +1,6 @@
+{
+  "name": "Healthy Food Chooser",
+  "description": "Mobile-first healthy food planner across Vegetables, Fruits, Nuts, Millets, Meat, and Egg with Veg/Non-Veg filtering and saved daily plate choices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

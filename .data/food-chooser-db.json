@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "sessionSecret": "b6f69e44f1237fa0baea4426590fc71ac55e1a33b53793bb9de89fe4199ea572",
+  "adminCredential": {
+    "username": "admin",
+    "salt": "add3bc9b91ac3f366a8edb2c75a91b28",
+    "passwordHash": "02727ead400a44b18863d7b6bde7aff0d77c948658681b75d8fadb20e1527622e4670b27cd2ff5189c968dd73e5ec0e34994964d0dfc961685fd4f33c3526088",
+    "claimedAt": "2026-12-18T05:08:07.832Z"
+  },
+  "foods": [
+    {
+      "id": "fruit-banana",
+      "name": "Banana",
+      "categoryId": "fruits",
+      "dietType": "veg",
+      "serving": "1 medium banana",
+      "benefit": "Potassium and steady morning energy",
+      "imageUrl": "/src/assets/images/fruit_banana_1797570256526.jpg",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "fruit-papaya",
+      "name": "Papaya",
+      "categoryId": "fruits",
+      "dietType": "veg",
+      "serving": "1 cup fresh cubes",
+      "benefit": "Digestive papain enzymes and vitamin C",
+      "imageUrl": "/src/assets/images/fruit_papaya_1797570256843.jpg",
+      "createdAt": "2026-01-01T00:00:01.000Z"
+    },
+    {
+      "id": "fruit-watermelon",
+      "name": "Watermelon",
+      "categoryId": "fruits",
+      "dietType": "veg",
+      "serving": "2 fresh wedges",
+      "benefit": "Natural hydration and lycopene",
+      "imageUrl": "/src/assets/images/fruit_watermelon_1797570254563.jpg",
+      "createdAt": "2026-01-01T00:00:02.000Z"
+    },
+    {
+      "id": "fruit-muskmelon",
+      "name": "Muskmelon",
+      "categoryId": "fruits",
+      "dietType": "veg",
+      "serving": "1 cup sliced",
+      "benefit": "Beta-carotene and cooling electrolytes",
+      "imageUrl": "/src/assets/images/fruit_muskmelon_1797570257782.jpg",
+      "createdAt": "2026-01-01T00:00:03.000Z"
+    },
+    {
+      "id": "fruit-guava",
+      "name": "Guava",
+      "categoryId": "fruits",
+      "dietType": "veg",
+      "serving": "1 whole fruit",
+      "benefit": "High dietary fiber and vitamin C",
+      "imageUrl": "/src/assets/images/fruit_guava_1797570257652.jpg",
+      "createdAt": "2026-01-01T00:00:04.000Z"
+    }
+  ],
+  "plate": []
+}
